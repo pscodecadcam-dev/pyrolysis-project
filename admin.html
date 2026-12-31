@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>เจ้าหน้าที่ | ระบบลงทะเบียนดูงาน</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+<style>
+@font-face{font-family:'TH Sarabun New';src:url('assets/fonts/THSarabunNew.ttf')}
+@font-face{font-family:'TH Sarabun New';font-weight:700;src:url('assets/fonts/THSarabunNew-Bold.ttf')}
+#report{display:none}
+@media print{
+  @page{size:A4 landscape;margin:12mm}
+  body{background:#fff;color:#000}
+  body>:not(#report){display:none!important}
+  #report{display:block;font-family:'TH Sarabun New',sans-serif;font-size:15pt}
+  #report table{width:100%;border-collapse:collapse}
+  #report th,#report td{border:1px solid #000;padding:2px 5px;height:11mm}
+  #report thead{display:table-header-group}
+  #report tr{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main class="container py-3">
+  <h1 class="h4">สำหรับเจ้าหน้าที่</h1>
+  <div id="msg" class="alert alert-info" role="status" hidden></div>
+  <form id="login" class="d-flex gap-2 flex-wrap">
+    <input type="password" id="password" class="form-control w-auto" placeholder="รหัสผ่าน" aria-label="รหัสผ่าน" autocomplete="current-password" required>
+    <button class="btn btn-main">เข้าสู่ระบบ</button>
+  </form>
+  <div id="app" hidden>
+    <div class="d-flex gap-2 flex-wrap mb-3">
+      <input id="search" class="form-control w-auto" placeholder="ค้นชื่อ เลขบัตร เบอร์" aria-label="ค้นหา">
+      <select id="filter" class="form-select w-auto" aria-label="กรองสถานะ"></select>
+      <button class="btn btn-outline-secondary" id="reload">โหลดใหม่</button>
+      <button class="btn btn-main" id="print">พิมพ์ / PDF</button>
+      <button class="btn btn-outline-success" id="xlsx">Excel</button>
+      <button class="btn btn-outline-success" id="csv">CSV</button>
+      <button class="btn btn-outline-danger" id="logout">ออกจากระบบ</button>
+    </div>
+    <details class="mb-3"><summary>เช็กอินจาก QR</summary>
+      <div id="reader" style="max-width:420px"></div>
+      <div class="d-flex gap-2 mt-2"><input id="token" class="form-control" placeholder="หรือวางรหัสจาก QR" aria-label="รหัส QR"><button class="btn btn-main" id="checkin">เช็กอิน</button></div>
+    </details>
+    <div id="summary" class="row g-2 mb-3"></div>
+    <div class="table-responsive"><table class="table align-middle">
+      <thead><tr><th>ชื่อ</th><th>เลขบัตร / เบอร์</th><th>บทบาท</th><th>ข้อมูลเพิ่มเติม</th><th>สถานะ</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </div>
+</main>
+<div id="report"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
